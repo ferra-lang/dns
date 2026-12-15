@@ -1,0 +1,11 @@
+[package]
+name = "dns-demo"
+version = "0.1.0"
+edition = "1"
+
+[dependencies]
+dns = { path = "../.." }
+
+[[bin]]
+name = "demo"
+path = "src/main.fer"
