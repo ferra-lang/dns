@@ -232,11 +232,14 @@ fn lookup_hosts(name: &str) -> Vec<String> {
     return out;
 }
 
-// The first nameserver in /etc/resolv.conf, or "".
+// The first nameserver in /etc/resolv.conf, or 1.1.1.1 when
+// the file is missing (Windows has none).
+// ponytail: fixed public resolver on Windows; read the adapter
+// DNS servers instead once Ferra can query them.
 fn first_nameserver() -> String {
     let text = match std::fs::read_to_string("/etc/resolv.conf") {
         Ok(t) => t,
-        Err(_) => return String::from(""),
+        Err(_) => return String::from("1.1.1.1"),
     };
     let lines = text.lines();
     let mut li = 0;
